@@ -7,7 +7,7 @@ description: Extract a DDD-style ubiquitous language glossary from the current c
 
 Extract and formalize domain terminology from the current conversation into a consistent glossary, saved to a local file.
 
-Save to the destination the user supplied or the project's established glossary (for example `GLOSSARY.md`), keeping that file's existing format and terms; otherwise use `UBIQUITOUS_LANGUAGE.md` in the working directory. Below, `UBIQUITOUS_LANGUAGE.md` means that resolved destination. Without file access, give the glossary in chat labelled **Unsaved**, merge only a glossary actually supplied in the conversation, and note that a later run needs it supplied again.
+Save to the destination the user supplied or the project's established glossary (for example `GLOSSARY.md`), keeping that file's existing format and terms; otherwise use `UBIQUITOUS_LANGUAGE.md` in the working directory. Below, `UBIQUITOUS_LANGUAGE.md` means that resolved destination. Without file access (act only through tools you actually have), give the glossary in chat labelled **Unsaved**, merge only a glossary actually supplied in the conversation, and note that a later run needs it supplied again.
 
 ## Process
 

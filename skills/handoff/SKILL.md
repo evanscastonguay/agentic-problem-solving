@@ -6,7 +6,7 @@ argument-hint: "What will the next session be used for?"
 
 # handoff
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save it at the destination the user supplied or the project's established handoff location; otherwise in the temporary directory of the user's OS - not the current workspace. Without file writing, give the complete document in chat labelled **Unsaved**: it reaches the next session only if the user carries it there.
+Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save it at the destination the user supplied or the project's established handoff location; otherwise in the temporary directory of the user's OS - not the current workspace. Without file writing (act only through tools you actually have), give the complete document in chat labelled **Unsaved**: it reaches the next session only if the user carries it there.
 
 Include a "suggested skills" section in the document, which suggests skills that the agent should invoke.
 

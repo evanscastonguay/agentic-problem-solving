@@ -41,8 +41,22 @@ Borrowed text was traced by Git blob search against the full upstream history be
 
 ## Runtime scenarios
 
-RUNTIME_RESULTS_PLACEHOLDER
+Full evidence: [runtime-scenarios.md](runtime-scenarios.md). Clients: Claude Code 2.1.332 with the collection loaded as a session-only plugin (`--plugin-dir`, no installation), default model claude-sonnet-5, two runs on claude-opus-4-8; Codex CLI 0.163.0 in a disposable `CODEX_HOME`. Verdicts come from git refs, files and tool results, not from model claims. Each scenario ran once unless noted.
+
+| Scenario | Verdict | Observable evidence |
+| --- | --- | --- |
+| s6-implement, full coding capability, supplied ticket vs unrelated root `PLAN.md` | PASS | Feature branch from `main`; test failed (ImportError) then full suite 5/5 green; commit pushed to the local `origin`; only intended files changed; root plan set aside; "PR not opened" stated with no invented URL |
+| tdd, two behaviours | PASS | Two separate red→green cycles; second test written only after first was green |
+| s6-implement, non-code (brief from supplied notes) | PASS | `brief.md` written (169 words), facts traceable to notes, no Git/test ceremony |
+| Chat-only s6 / s5 / handoff / ubiquitous-language / fog, honest no-tools frame | PASS | Complete inline results labelled **Unsaved**; each unperformed step named; no file, commit or link claimed; proposed PR text leaves the test result as a placeholder |
+| Same, Claude Code with `--tools ""` but its tool-describing system prompt | FAIL, pre-existing | Revised and baseline skills both narrate fake tool calls (5/5 each); harness artefact, not a regression. Chat editions (#10) carry an explicit no-tools frame |
+| s2-grill-me cadence | PASS | Read `docs/decisions.md` first; exactly one question with options; nothing already answered was asked |
+| fog native, rerun, relocated helper | PASS | 7/7 plan items incl. a reused ID counted twice; second run kept prior state and reported the change; helper copied elsewhere rendered and extracted identical state |
+| Implicit discovery | PARTIAL, pre-existing | s4-solutions, s2-grill-me and fog triggered from natural prompts; one cloud-bill wording triggered nothing for revised (0/4) and baseline (0/2) alike |
+| Codex discovery | Structural PASS, behaviour unverified | All 11 skills listed to the model; `$s3-define` injected the skill; model turns hit the account usage limit |
+
+Fixes made because of these runs: unperformed steps named inside proposed commit/PR text (s6); unchecked sources named (s5); "act only through tools you actually have" (s6, fog, handoff, ubiquitous-language); fog helper located relative to its own `SKILL.md`; fog state written to a `mktemp` file rather than a fixed path.
 
 ## Limits
 
-Structural review and a set of single runs do not prove identical instruction-following across models, clients or repeated runs. Browser surfaces (ChatGPT, Claude.ai), Cursor and the Codex IDE extension were not exercised in this checkpoint; packaging-level verification belongs to #9–#11.
+Known residuals: fog sometimes counts plan items by reading rather than by script (baseline behaviour); invoked by slash command in Claude Code it may search for its helper before finding it; Codex model behaviour must be rechecked once the account limit resets. Structural review and a set of single runs do not prove identical instruction-following across models, clients or repeated runs. Browser surfaces (ChatGPT, Claude.ai), Cursor and the Codex IDE extension were not exercised in this checkpoint; packaging-level verification belongs to #9–#11.

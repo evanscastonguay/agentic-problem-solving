@@ -11,9 +11,9 @@ Two layers, both required: a **short summary** on top (where we are, next step, 
 
 The page is also the memory: `fog.html` stores its state in a JSON block. Each run reads the previous state, updates it, and rewrites the page. There is no other file.
 
-Write the page to the destination the user supplied or an established location; otherwise `fog.html` in the working directory. `fog.html` below means that path. `fog.py` and `template.html` sit together in this skill's directory; run the helper from there.
+Write the page to the destination the user supplied or an established location; otherwise `fog.html` in the working directory. `fog.html` below means that path. `fog.py` and `template.html` sit together in this skill's directory (the one containing this SKILL.md); run the helper from there.
 
-**Without Python or file access**, run steps 1 and 2 from what you can reach (the conversation, supplied files) and give the result in chat, labelled **Unsaved**: the six-line reply, then the complete itemized list by phase with statuses, the waiting-on-you questions, and the decoder. Every evidence, decoding, privacy, and coverage rule still applies. The 🗺 line says "Unsaved — no page or link was created"; this inline map carries no memory into a later run unless the user supplies it again.
+**Without Python or file access**, act only through tools you actually have: run steps 1 and 2 from what you can reach (the conversation, supplied files) and give the result in chat, labelled **Unsaved**: the six-line reply, then the complete itemized list by phase with statuses, the waiting-on-you questions, and the decoder. Every evidence, decoding, privacy, and coverage rule still applies. The 🗺 line says "Unsaved — no page or link was created"; this inline map carries no memory into a later run unless the user supplies it again.
 
 ## 1. Gather
 
@@ -73,7 +73,7 @@ Schema:
 
 ## 3. Render and publish
 
-- Save the JSON to a temp file, then `python3 <this skill's directory>/fog.py render <state.json> fog.html` (writes `fog.html`; never edits plan files).
+- Save the JSON to a new temp file created with `mktemp` (never a fixed path; another session may be running), then `python3 <this skill's directory>/fog.py render <state.json> fog.html` (writes `fog.html`; never edits plan files).
 - If an Artifact tool is available, publish `fog.html`: with `url` set to `artifact_url` when it exists, so the link stays the same. On the first publish, store the new link in `artifact_url` and render once more locally (no second publish). Otherwise tell the user to open the file.
 
 ## 4. Reply in chat
