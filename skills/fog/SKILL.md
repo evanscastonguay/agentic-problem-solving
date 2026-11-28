@@ -11,13 +11,18 @@ Two layers, both required: a **short summary** on top (where we are, next step, 
 
 The page is also the memory: `fog.html` stores its state in a JSON block. Each run reads the previous state, updates it, and rewrites the page. There is no other file.
 
+Write the page to the destination the user supplied or an established location; otherwise `fog.html` in the working directory. `fog.html` below means that path. `fog.py` and `template.html` sit together in this skill's directory; run the helper from there.
+
+**Without Python or file access**, run steps 1 and 2 from what you can reach (the conversation, supplied files) and give the result in chat, labelled **Unsaved**: the six-line reply, then the complete itemized list by phase with statuses, the waiting-on-you questions, and the decoder. Every evidence, decoding, privacy, and coverage rule still applies. The 🗺 line says "Unsaved — no page or link was created"; this inline map carries no memory into a later run unless the user supplies it again.
+
 ## 1. Gather
 
-- **Previous state:** from the working directory, `python3 <this skill folder>/fog.py extract fog.html` (the folder is usually `~/.claude/skills/fog/`; prints `{}` the first time). Keep `artifact_url`. Compare with what you find next to fill `changes_since_last`.
-- **The conversation:** including any compaction summary and the answers to earlier AskUserQuestion prompts. It is the only record of what the user asked and what is pending. Note the last thing the AI asked or was doing: it becomes `now.doing` or an entry in `waiting_on_you`.
+- **Previous state:** `python3 <this skill's directory>/fog.py extract fog.html` (prints `{}` the first time). Keep `artifact_url`. Compare with what you find next to fill `changes_since_last`.
+- **The conversation:** including any compaction summary and the answers to earlier questions (AskUserQuestion prompts or plain chat). It is the only record of what the user asked and what is pending. Note the last thing the AI asked or was doing: it becomes `now.doing` or an entry in `waiting_on_you`.
 - **Plan files:** `find . -maxdepth 4 \( -name '*PLAN*.md' -o -name '*SHIP*.md' -o -name '*TODO*.md' \) -not -path '*/node_modules/*' -exec ls -lt {} +` (this also finds plans in nested repos) and any plan the conversation names. Decide which one is **active** (the one the recent work follows) and mark the others **stale** or **reference**. When a plan file and the conversation disagree, say so in the page.
 - **Recent activity:** `git log --oneline -15` and `git status -sb` in each repo that holds an active plan; the session's task list (TaskList) if one exists.
-- **Another session:** if the argument is a `.jsonl` transcript path, analyze that transcript instead of this conversation. Transcripts are large: extract the human messages, AskUserQuestion calls, compaction summaries, and plan-file writes with a script (or a subagent), never read the whole file. Work from the latest day and the last compaction summary; older history only explains codes and decisions. Read that session's project folder, but write `fog.html` in the current working directory.
+- **Another session:** if the argument is a `.jsonl` transcript path, analyze that transcript instead of this conversation. Inspect its actual record structure first; hosts name things differently. Transcripts are large: extract the human messages, question calls (such as AskUserQuestion), compaction summaries, and plan-file writes with a script (or a subagent), never read the whole file. Work from the latest day and the last compaction summary; older history only explains codes and decisions. Read that session's project folder, but write `fog.html` at the location resolved above.
+- **Missing tools:** when `find`, `git`, a task list, or the transcript is unavailable, use the closest equivalent you have and name the gap in `sources`; the other sources still count. No plan file is a valid case: `plan_items` is 0 and the list comes from the conversation (`"source": "chat"`).
 
 ## 2. Distill
 
@@ -68,7 +73,7 @@ Schema:
 
 ## 3. Render and publish
 
-- Save the JSON to a temp file, then `python3 <this skill folder>/fog.py render <state.json> fog.html` (writes `fog.html` in the working directory; never edits plan files).
+- Save the JSON to a temp file, then `python3 <this skill's directory>/fog.py render <state.json> fog.html` (writes `fog.html`; never edits plan files).
 - If an Artifact tool is available, publish `fog.html`: with `url` set to `artifact_url` when it exists, so the link stays the same. On the first publish, store the new link in `artifact_url` and render once more locally (no second publish). Otherwise tell the user to open the file.
 
 ## 4. Reply in chat

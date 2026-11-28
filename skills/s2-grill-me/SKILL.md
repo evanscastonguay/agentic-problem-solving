@@ -9,4 +9,6 @@ Ask the questions one at a time.
 
 If a question can be answered by exploring the codebase, explore the codebase instead.
 
+For subjects beyond code, look facts up in the supplied material and other sources you can reach before asking. If a needed fact sits in a source you cannot access, say so, and ask only when the decision depends on it.
+
 Use multiple-choice questions whenever possible — they are more efficient to answer.

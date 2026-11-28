@@ -5,6 +5,8 @@ description: Test-driven development with red-green-refactor loop. Use when user
 
 # Test-Driven Development
 
+Red and green are observed test results. If you cannot edit the source or run the tests, still plan and write the tests and changes, label every run as not executed, and keep expected outcomes separate from observed red/green.
+
 ## Philosophy
 
 **Core principle**: Tests should verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't.
