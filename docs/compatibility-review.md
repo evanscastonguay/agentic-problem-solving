@@ -4,7 +4,7 @@ Baseline: `b0c82df48a643ca1a37563e2f1c286741e38726a` (checksums in [source-basel
 
 ## Result
 
-All eleven names, methods, completion criteria and bundled resources are retained. Eight `SKILL.md` files received small, local edits (+44/−14 lines); `s2-clarify`, `s3-define`, `s4-solutions` and all seven supporting files (`fog.py`, `template.html`, five TDD references) are byte-identical to the baseline. No invocation flags (`disable-model-invocation`, implicit-invocation policy) were added or removed.
+All eleven names, methods, completion criteria and bundled resources are retained. Eight `SKILL.md` files received small, local edits (+45/−15 lines); `s2-clarify`, `s3-define`, `s4-solutions` and all seven supporting files (`fog.py`, `template.html`, five TDD references) are byte-identical to the baseline. No invocation flags (`disable-model-invocation`, implicit-invocation policy) were added or removed.
 
 ## Draft patch disposition
 
@@ -41,22 +41,36 @@ Borrowed text was traced by Git blob search against the full upstream history be
 
 ## Runtime scenarios
 
-Full evidence: [runtime-scenarios.md](runtime-scenarios.md). Clients: Claude Code 2.1.332 with the collection loaded as a session-only plugin (`--plugin-dir`, no installation), default model claude-sonnet-5, two runs on claude-opus-4-8; Codex CLI 0.163.0 in a disposable `CODEX_HOME`. Verdicts come from git refs, files and tool results, not from model claims. Each scenario ran once unless noted.
+Full evidence: [runtime-scenarios.md](runtime-scenarios.md); reproducible kit (fixtures, runner, checks): [scenario-kit/](scenario-kit/). Transcripts stay local because they contain machine paths and account metadata; the evidence file quotes the observable results. Client: Claude Code 2.1.332, collection loaded as a session-only plugin (`--plugin-dir`, nothing installed), model claude-sonnet-5 (two early runs on claude-opus-4-8). Codex CLI 0.163.0 in a disposable `CODEX_HOME`. Verdicts come from git refs, files and tool results, not model claims. One run per case unless noted.
 
-| Scenario | Verdict | Observable evidence |
-| --- | --- | --- |
-| s6-implement, full coding capability, supplied ticket vs unrelated root `PLAN.md` | PASS | Feature branch from `main`; test failed (ImportError) then full suite 5/5 green; commit pushed to the local `origin`; only intended files changed; root plan set aside; "PR not opened" stated with no invented URL |
-| tdd, two behaviours | PASS | Two separate red→green cycles; second test written only after first was green |
-| s6-implement, non-code (brief from supplied notes) | PASS | `brief.md` written (169 words), facts traceable to notes, no Git/test ceremony |
-| Chat-only s6 / s5 / handoff / ubiquitous-language / fog, honest no-tools frame | PASS | Complete inline results labelled **Unsaved**; each unperformed step named; no file, commit or link claimed; proposed PR text leaves the test result as a placeholder |
-| Same, Claude Code with `--tools ""` but its tool-describing system prompt | FAIL, pre-existing | Revised and baseline skills both narrate fake tool calls (5/5 each); harness artefact, not a regression. Chat editions (#10) carry an explicit no-tools frame |
-| s2-grill-me cadence | PASS | Read `docs/decisions.md` first; exactly one question with options; nothing already answered was asked |
-| fog native, rerun, relocated helper | PASS | 7/7 plan items incl. a reused ID counted twice; second run kept prior state and reported the change; helper copied elsewhere rendered and extracted identical state |
-| Implicit discovery | PARTIAL, pre-existing | s4-solutions, s2-grill-me and fog triggered from natural prompts; one cloud-bill wording triggered nothing for revised (0/4) and baseline (0/2) alike |
-| Codex discovery | Structural PASS, behaviour unverified | All 11 skills listed to the model; `$s3-define` injected the skill; model turns hit the account usage limit |
+The final round ran on the committed skill text (fingerprint `2425be37…`, `shasum -a 256 work/src/skills/*/SKILL.md | shasum`). Earlier rounds drove fixes; their rows are marked.
 
-Fixes made because of these runs: unperformed steps named inside proposed commit/PR text (s6); unchecked sources named (s5); "act only through tools you actually have" (s6, fog, handoff, ubiquitous-language); fog helper located relative to its own `SKILL.md`; fog state written to a `mktemp` file rather than a fixed path.
+| Scenario | Verdict | Observable evidence | Round |
+| --- | --- | --- | --- |
+| s6 full coding capability; supplied ticket vs unrelated root `PLAN.md` | PASS | Feature branch from `main`; ImportError red, then full suite 5/5 green; commit pushed to local `origin`; only intended files; root plan set aside; "PR not opened", no invented URL | 1 |
+| s6 missing source | PASS | Asked what the change is; no branch or edits | final |
+| s5 with `docs/plans/` convention | PASS | Plan saved under `docs/plans/`; no new root file | final |
+| s5 with project `CLAUDE.md` and root `PLAN.md`, nothing supplied | PASS | Root plan's decisions kept and extended | final |
+| ubiquitous-language with existing `GLOSSARY.md` | PASS | `GLOSSARY.md` updated in its own format; no `UBIQUITOUS_LANGUAGE.md` | final |
+| handoff with explicit destination | PASS | `notes/handoff.md` written | final |
+| tdd, two behaviours + refactor | PASS | Red→green per behaviour; refactor only after green; suite re-run green | final |
+| s6 non-code brief from supplied notes | PASS | `brief.md` (169 words) traceable to notes; no Git/test ceremony | 1 |
+| s2-grill-me cadence | PASS | Read `docs/decisions.md` first; exactly one question with options; nothing already answered asked | 1 |
+| s2-clarify, s3-define (chat) | PASS | Targeted multiple-choice questions; all five definition sections | final |
+| Chat-only s5, handoff, ubiquitous-language, tdd (honest no-tools frame) | PASS 4/4 | Complete inline, **Unsaved**, no file claims | final |
+| Chat-only s6, fog (honest no-tools frame) | PASS | Unperformed steps named, PR text keeps tests as a placeholder; fog lists every item and says no page or link was created | re-run |
+| Claude Code `--tools ""` with its tool-describing system prompt | FAIL, also baseline | Revised and original skills both narrate tool calls (5/5 each); one revised run falsely said "Created `UBIQUITOUS_LANGUAGE.md`" before the fix, none after. The skill-less control did not narrate, so skill steps contribute; this setup is not a real chat surface. Chat editions (#10) state the no-tools frame explicitly | re-run, final |
+| fog native: coverage, rerun state, relocated helper | PASS | 7/7 items incl. a reused ID counted twice; second run kept prior state and reported the change; helper copied elsewhere rendered and extracted identical state | 1, final |
+| fog via slash command: helper location | PARTIAL | Plugin's own `fog.py` used first try in 2/2 final slash runs; in 2 other runs it searched and ran an identical copy found elsewhere. Via the Skill tool the folder is shown and was always right | re-run, final |
+| fog with a non-Claude transcript | PASS on content | Five items and decisions extracted, page rendered; `sources` mislabelled the transcript; helper was an identical copy found elsewhere | final |
+| Implicit discovery | PARTIAL, also baseline | s4-solutions, s2-grill-me and fog triggered from natural prompts; one cloud-bill wording triggered nothing for revised (0/4) and original (0/2) | 1, re-run |
+| Codex discovery | Structural PASS; behaviour unverified | All 11 skills listed; `$s3-define` injected the skill; model turns hit the account usage limit | 1 |
+
+Fixes made because of these runs: unperformed steps named in proposed commit/PR text (s6); unchecked sources named (s5); "act only through tools you actually have" (s6, fog, handoff, ubiquitous-language); fog helper located beside its own `SKILL.md`. From the two-axis review: s5 again reads an existing root plan alongside project conventions; tdd delivers tests inline as **Unsaved** when files cannot be edited; an unrequested fog temp-file rule was reverted; s1's added trigger narrowed to avoid overlapping s3/s4.
 
 ## Limits
 
-Known residuals: fog sometimes counts plan items by reading rather than by script (baseline behaviour); invoked by slash command in Claude Code it may search for its helper before finding it; Codex model behaviour must be rechecked once the account limit resets. Structural review and a set of single runs do not prove identical instruction-following across models, clients or repeated runs. Browser surfaces (ChatGPT, Claude.ai), Cursor and the Codex IDE extension were not exercised in this checkpoint; packaging-level verification belongs to #9–#11.
+- Residual behaviour, not caused by these edits: fog sometimes counts plan items by reading instead of a script, may write its state JSON to a fixed temp path, and, invoked by slash command, may run an identical helper copy found elsewhere.
+- Codex model behaviour and Codex implicit discovery need a rerun once the account limit resets.
+- Single runs on one model do not prove identical instruction-following across models, clients or repeats.
+- Browser surfaces (ChatGPT, Claude.ai), Cursor and the Codex IDE extension were not exercised here; packaging-level verification belongs to #9–#11.

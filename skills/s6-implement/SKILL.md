@@ -11,7 +11,7 @@ Code changes follow the process below; research, writing, strategy, or decision 
 
 ## Process
 
-- read the spec, ticket, or plan the user supplied for scope before starting; with none supplied, follow project instructions and conventions, then a spec or plan file at the repo root if one exists. Ask only for missing context the change depends on
+- read the spec, ticket, or plan the user supplied for scope before starting; otherwise follow project instructions and conventions, and read a spec or plan file at the repo root if one exists. Ask only for missing context the change depends on
 - clarify the goal and constraints
 - inspect current behavior (read the code before changing it)
 - create a feature branch from the default branch
@@ -21,7 +21,7 @@ Code changes follow the process below; research, writing, strategy, or decision 
 - commit and push
 - open a pull request; summarize the change and the test results
 
-Act only through tools this session actually provides. When a step's capability is missing (editing, running tests, branching, pushing, opening the PR), complete every step you can, then provide a patch or exact instructions for the rest. Report each unperformed step by name, including in any proposed commit or PR text; a proposed command or expected result is not evidence that it ran. A missing PR tool leaves completed local work and test results standing. If files cannot be written, give the change in chat labelled **Unsaved**.
+Act only through tools you actually have. When a step's capability is missing (editing, running tests, branching, pushing, opening the PR), complete every step you can, then provide a patch or exact instructions for the rest. Report each unperformed step by name, including in any proposed commit or PR text; a proposed command or expected result is not evidence that it ran. A missing PR tool leaves completed local work and test results standing. If files cannot be written, give the change in chat labelled **Unsaved**.
 
 ## Inline self-review (mandatory, ~30 seconds)
 

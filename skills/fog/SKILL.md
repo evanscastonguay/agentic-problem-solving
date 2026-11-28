@@ -73,7 +73,7 @@ Schema:
 
 ## 3. Render and publish
 
-- Save the JSON to a new temp file created with `mktemp` (never a fixed path; another session may be running), then `python3 <this skill's directory>/fog.py render <state.json> fog.html` (writes `fog.html`; never edits plan files).
+- Save the JSON to a temp file, then `python3 <this skill's directory>/fog.py render <state.json> fog.html` (writes `fog.html`; never edits plan files).
 - If an Artifact tool is available, publish `fog.html`: with `url` set to `artifact_url` when it exists, so the link stays the same. On the first publish, store the new link in `artifact_url` and render once more locally (no second publish). Otherwise tell the user to open the file.
 
 ## 4. Reply in chat

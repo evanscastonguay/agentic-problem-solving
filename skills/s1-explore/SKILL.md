@@ -1,6 +1,6 @@
 ---
 name: s1-explore
-description: Step 1 of 6 — Deeply analyze a project by reading code, tracing call flows, and identifying features, or map the sources of a non-code subject. Understand what the system does, how it works, and why it exists. Use when starting work in an unfamiliar codebase, before making any change, or when the user asks to understand, explore, or analyze a project, research topic, document set, or decision.
+description: Step 1 of 6 — Deeply analyze a project by reading code, tracing call flows, and identifying features, or map the sources of a non-code subject. Understand what the system does, how it works, and why it exists. Use when starting work in an unfamiliar codebase, before making any change, or when the user asks to understand, explore, or analyze a project, research topic, or document set.
 ---
 
 # Step 1 — Explore
