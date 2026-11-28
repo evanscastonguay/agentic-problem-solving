@@ -48,9 +48,26 @@ No archive branch or tag was created.
 | Reachable blobs > 1 MB | PDF 31,060,562 (`bd59ebd`); PPTX 16,199,113 (`e1d91fe`) |
 | Remote branches | `main`, `docs/french-talk`, `t1/refine-skills` |
 
-## After
+## After (fresh `git clone --no-local`, 2026-11-28)
 
-The fresh-clone verification is recorded in the next section, which was added in the commit after the clean root.
+The clean root is **`c0ccd21b8fa6732019c5f0ffcfe99dce2fe58939`**. It was pushed with `git push --force-with-lease=main:4d8a9e0…`. The branch deletions used leases on `2f3ca8c` and `564b45d`.
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Git pack (size-pack) | 44.76 MiB (291 objects) | 47.02 KiB (18 objects) |
+| `.git` on disk | 46 MiB | 156 KiB |
+| Checked-out working tree | 46,612 KiB | 148 KiB |
+| Tracked bytes | 47,589,803 | 120,958 (this report's own commit adds about 1 KB) |
+| Reachable blobs > 1 MB | 2 | 0 (largest: `docs/research/matt-skill-design-and-portability.md`, 37,468 bytes) |
+| Commits reachable | 26 on `main` | 1 (the root itself, before this report commit) |
+| Remote branches | 3 | `main` only; no tags |
+
+Further checks on the fresh clone:
+- `git rev-list --max-parents=0 --all` printed only `c0ccd21`.
+- `git cat-file -e` failed for the PDF blob `bd59ebd`, the PPTX blob `e1d91fe` and the old tip `4d8a9e0`, so none of them is in the clone.
+- Both budgets are met (under 5 MiB of Git storage, under 1 MiB of tracked text) without exceptions.
+
+The old-clone reset steps in the [README](../README.md) were tested on a clone made before the reset. That clone held an extra local branch and remote-tracking refs for the deleted branches, and its `main` had diverged from the new one. After the steps, size-pack was 47.02 KiB, the only root was `c0ccd21`, and the PDF blob was gone.
 
 ## Server-retained objects
 
