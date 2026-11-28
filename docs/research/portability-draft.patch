@@ -1,0 +1,163 @@
+--- a/skills/fog/SKILL.md
++++ b/skills/fog/SKILL.md
+@@ -11,13 +11,17 @@
+ 
+ The page is also the memory: `fog.html` stores its state in a JSON block. Each run reads the previous state, updates it, and rewrites the page. There is no other file.
+ 
++Use supplied context first, then available project instructions and artifacts; ask only for necessary missing context. Use a supplied destination or established location, otherwise `fog.html` in the working directory; substitute that path in the commands below. Resolve the helper and template relative to this skill package.
++
++If file access or Python execution is unavailable, use the available conversation and supplied material to return the summary and complete itemized status inline, marked **Unsaved**; skip rendering and publishing. Keep the evidence, decoding, privacy, and coverage rules below, flag missing plan coverage, and state which sources or actions were unavailable. Do not claim a saved page, persistent state, or artifact URL.
++
+ ## 1. Gather
+ 
+-- **Previous state:** from the working directory, `python3 <this skill folder>/fog.py extract fog.html` (the folder is usually `~/.claude/skills/fog/`; prints `{}` the first time). Keep `artifact_url`. Compare with what you find next to fill `changes_since_last`.
++- **Previous state:** `python3 <skill package directory>/fog.py extract fog.html` (prints `{}` the first time). Keep `artifact_url`. Compare with what you find next to fill `changes_since_last`.
+ - **The conversation:** including any compaction summary and the answers to earlier AskUserQuestion prompts. It is the only record of what the user asked and what is pending. Note the last thing the AI asked or was doing: it becomes `now.doing` or an entry in `waiting_on_you`.
+ - **Plan files:** `find . -maxdepth 4 \( -name '*PLAN*.md' -o -name '*SHIP*.md' -o -name '*TODO*.md' \) -not -path '*/node_modules/*' -exec ls -lt {} +` (this also finds plans in nested repos) and any plan the conversation names. Decide which one is **active** (the one the recent work follows) and mark the others **stale** or **reference**. When a plan file and the conversation disagree, say so in the page.
+ - **Recent activity:** `git log --oneline -15` and `git status -sb` in each repo that holds an active plan; the session's task list (TaskList) if one exists.
+-- **Another session:** if the argument is a `.jsonl` transcript path, analyze that transcript instead of this conversation. Transcripts are large: extract the human messages, AskUserQuestion calls, compaction summaries, and plan-file writes with a script (or a subagent), never read the whole file. Work from the latest day and the last compaction summary; older history only explains codes and decisions. Read that session's project folder, but write `fog.html` in the current working directory.
++- **Another session:** if the argument is a `.jsonl` transcript path, analyze that transcript instead of this conversation. Transcripts are large: extract the human messages, question calls (such as AskUserQuestion), compaction summaries, and plan-file writes with a script (or a subagent), never read the whole file. Work from the latest day and the last compaction summary; older history only explains codes and decisions. Read that session's project folder, but write to the resolved output location.
+ 
+ ## 2. Distill
+ 
+@@ -68,7 +72,7 @@
+ 
+ ## 3. Render and publish
+ 
+-- Save the JSON to a temp file, then `python3 <this skill folder>/fog.py render <state.json> fog.html` (writes `fog.html` in the working directory; never edits plan files).
++- Save the JSON to a temp file, then `python3 <skill package directory>/fog.py render <state.json> fog.html` (writes to the resolved output location; never edits plan files).
+ - If an Artifact tool is available, publish `fog.html`: with `url` set to `artifact_url` when it exists, so the link stays the same. On the first publish, store the new link in `artifact_url` and render once more locally (no second publish). Otherwise tell the user to open the file.
+ 
+ ## 4. Reply in chat
+--- a/skills/handoff/SKILL.md
++++ b/skills/handoff/SKILL.md
+@@ -6,11 +6,13 @@
+ 
+ # handoff
+ 
+-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS - not the current workspace.
++Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save at the supplied destination or established handoff location; otherwise use the temporary directory of the user's OS. If file writing is unavailable, provide the complete document inline, marked **Unsaved**.
+ 
+ Include a "suggested skills" section in the document, which suggests skills that the agent should invoke.
+ 
+ Do not duplicate content already captured in other artifacts (PRDs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
++
++Use supplied context first, then available project instructions and artifacts; ask only for necessary missing context. Identify inaccessible sources and include essential context the next agent cannot recover from a reference. An inline handoff persists only if the user carries it to the next session.
+ 
+ Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
+ 
+--- a/skills/s1-explore/SKILL.md
++++ b/skills/s1-explore/SKILL.md
+@@ -1,11 +1,15 @@
+ ---
+ name: s1-explore
+-description: Step 1 of 6 — Deeply analyze a project by reading code, tracing call flows, and identifying features. Understand what the system does, how it works, and why it exists. Use when starting work in an unfamiliar codebase, before making any change, or when the user asks to understand, explore, or analyze a project.
++description: Step 1 of 6 — Deeply analyze a project or subject: what it does, how it works, and why it exists. Use when starting work in an unfamiliar codebase or when the user asks to explore a project, research topic, writing context, or decision landscape.
+ ---
+ 
+ # Step 1 — Explore
+ 
+ First principle: understand what the system DOES, how it WORKS, and why it EXISTS — before changing anything.
++
++Use the source supplied in the conversation first, then existing project instructions and conventions. Ask only for necessary missing context. Report what you inspected and distinguish findings from assumptions; unavailable source access is a limit, not evidence.
++
++For research, writing, strategy, or decisions without code: map the purpose, audience, available evidence, key concepts, relationships, constraints, and unresolved questions. Summarize the landscape and confirm understanding with the user. Use the code exploration below when a codebase is the subject.
+ 
+ - read README and docs for purpose, features, and architecture
+ - identify the project type and locate primary files (entry points, scripts, modules)
+--- a/skills/s2-grill-me/SKILL.md
++++ b/skills/s2-grill-me/SKILL.md
+@@ -9,4 +9,6 @@
+ 
+ If a question can be answered by exploring the codebase, explore the codebase instead.
+ 
++For other subjects, look for facts in supplied material and available sources before asking the user. Follow the supplied context first, then existing project instructions and conventions; ask only for necessary missing facts or decisions. State when source access is unavailable.
++
+ Use multiple-choice questions whenever possible — they are more efficient to answer.
+--- a/skills/s5-plan/SKILL.md
++++ b/skills/s5-plan/SKILL.md
+@@ -7,12 +7,12 @@
+ 
+ First principle: a written plan is a persistent save point the agent (and you) can resume from across sessions.
+ 
+-- if a spec or plan file already exists at the repo root, read it first — its decisions are the primary input
+-- read the relevant code to understand what needs to change
++- use the spec, plan, or other source supplied in the conversation first, then existing project instructions and conventions; if none is identified, check for a relevant root spec or plan, and ask only for necessary missing context
++- read the relevant code for coding work; for research, writing, strategy, or decisions, inspect the available evidence and current work to understand what needs to change
+ - define scope and deliverables (including explicit out-of-scope)
+ - lay out phased, testable steps (each phase proves something works)
+ - identify risks and mitigations
+-- specify tests and validation
++- specify tests and validation (observable acceptance checks for non-code work)
+ - add checkpoints between phases if useful
+ - state the first concrete action
+-- write the plan to a markdown file at the repo root (propose a path if none is given)
++- save the plan at the supplied destination or established project location; otherwise use a markdown file at the repo root and propose a path if none is given. If file writing is unavailable, provide the complete plan inline, marked **Unsaved**
+--- a/skills/s6-implement/SKILL.md
++++ b/skills/s6-implement/SKILL.md
+@@ -1,15 +1,20 @@
+ ---
+ name: s6-implement
+-description: Step 6 of 6 — Local change to test to self-review to PR loop. Reduce uncertainty with small changes and fast feedback. Use when the user asks to implement, build, fix, or ship a change, or when a plan file exists and is ready to execute.
++description: Step 6 of 6 — Execute an agreed plan with small changes and evidence of completion; coding uses the test, self-review, and PR loop. Use when the user asks to implement, build, fix, or ship a change, or to execute a ready research, writing, strategy, or decision plan.
+ ---
+ 
+ # Step 6 — Implement
+ 
+ Use when: a small, isolated change where speed matters. First principle: reduce uncertainty with small changes and fast feedback. Review effort should scale with change risk.
+ 
+-## Process
++Use the spec, plan, or other source supplied in the conversation first, then existing project instructions and conventions; if none is identified, check for a relevant root spec or plan. Ask only for necessary missing context.
+ 
+-- if a spec or plan file exists at the repo root, read it for scope before starting
++## Non-code work
++
++For research, writing, strategy, or decisions: carry out the agreed steps in small increments, check the result against the scope and success criteria, and review its evidence, completeness, and unresolved assumptions. Save outputs at the supplied destination or established location; otherwise return them inline, marked **Unsaved**. Identify any source lookup or action you could not perform and what remains. Use the coding process below when changing code.
++
++## Coding process
++
+ - clarify the goal and constraints
+ - inspect current behavior (read the code before changing it)
+ - create a feature branch from the default branch
+@@ -18,6 +23,8 @@
+ - do the inline self-review (below)
+ - commit and push
+ - open a pull request; summarize the change and the test results
++
++When a required capability is unavailable, complete the steps you can and provide a patch or actionable instructions for the rest. Identify unperformed edits, tests, branch operations, pushes, or PR creation separately; proposed commands and expected results are not execution evidence. If files cannot be written, provide the work inline, marked **Unsaved**. Keep the execution and review gates for every step you actually perform.
+ 
+ ## Inline self-review (mandatory, ~30 seconds)
+ 
+@@ -34,6 +41,8 @@
+ - test-coverage gaps (behaviors the diff introduces but tests do not exercise)
+ - spec alignment (flag scope creep or missing items)
+ 
++If subagents are unavailable, keep the inline self-review and report that the optional deeper review was not performed.
++
+ On requested changes: apply, re-push, stop — do not auto-loop.
+ 
+ ## Key rules
+--- a/skills/tdd/SKILL.md
++++ b/skills/tdd/SKILL.md
+@@ -4,6 +4,8 @@
+ ---
+ 
+ # Test-Driven Development
++
++If source editing or test execution is unavailable, work through the applicable design and test steps, provide the proposed changes, and identify what remains unperformed. Expected failures or passes are not observed red/green results. Resolve the reference files below relative to this skill package.
+ 
+ ## Philosophy
+ 
+--- a/skills/ubiquitous-language/SKILL.md
++++ b/skills/ubiquitous-language/SKILL.md
+@@ -5,7 +5,9 @@
+ 
+ # Ubiquitous Language
+ 
+-Extract and formalize domain terminology from the current conversation into a consistent glossary, saved to a local file.
++Extract and formalize domain terminology from the current conversation into a consistent glossary. Use supplied context first, then existing project instructions and glossary conventions; ask only for necessary missing context.
++
++Use a supplied destination or established glossary location; otherwise use `UBIQUITOUS_LANGUAGE.md` in the working directory. References to that filename below mean the resolved destination. If file access is unavailable, provide the glossary inline, marked **Unsaved**, and merge only an existing glossary actually supplied in the conversation; future sessions need that output supplied again.
+ 
+ ## Process
+ 

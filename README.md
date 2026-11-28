@@ -1,5 +1,7 @@
 # Agentic Problem-Solving
 
+The next iteration is specified in the [implementation handoff](IMPLEMENTATION-HANDOFF.md) and [parent issue #7](https://github.com/evanscastonguay/agentic-problem-solving/issues/7). The five linked tickets cover skill refinement, modular delivery, releases, and final source-repository cleanup/history reset. The existing skills below have not yet been refactored.
+
 **Six ordered skills that make AI coding agents reliable enough for real work.** Drop them into [Claude Code](https://claude.ai/code) or Cursor and run any task through them in order.
 
 > AI doesn't fail because it isn't smart enough. It fails because we don't give it structure.

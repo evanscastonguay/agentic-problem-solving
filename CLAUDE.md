@@ -7,3 +7,17 @@ Skills for AI coding agents (markdown with YAML frontmatter) and one script that
 - `global-rules.md` holds the always-on rules; `release.sh` merges it between markers into `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`.
 - `./release.sh --all` deploys everywhere; `--target claude|codex|cursor|windsurf` for one tool; `--extra-skills <dir>` overlays private skills; `--dry-run` previews. A deploy removes only entries an earlier deploy installed (tracked in `.aps-managed`).
 - Public, MIT. Never commit employer or client identifiers, internal hosts, ticket keys, or third-party transcripts. Private skills live outside this repo and deploy with `--extra-skills`.
+
+## Agent skills
+
+### Issue tracker
+GitHub Issues in evanscastonguay/agentic-problem-solving.
+See docs/agents/issue-tracker.md.
+
+### Triage labels
+Use the five canonical triage labels.
+See docs/agents/triage-labels.md.
+
+### Domain docs
+Single-context glossary and ADRs.
+See docs/agents/domain.md.

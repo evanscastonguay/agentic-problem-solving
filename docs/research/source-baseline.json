@@ -1,0 +1,25 @@
+{
+  "purpose": "Original source checksums for review before applying portability drafts. Not a runtime dependency.",
+  "source_repository": "evanscastonguay/agentic-problem-solving",
+  "source_commit": "b0c82df48a643ca1a37563e2f1c286741e38726a",
+  "sha256": {
+    "skills/fog/SKILL.md": "569476b19dd7b35d8afe9a02cb2ef04dd6fd67dbaad940dfd90717ba9fa74f7c",
+    "skills/fog/fog.py": "8b48da6d051ba96295d1e68a14909468ce914577b891f5e302af4f282af34a60",
+    "skills/fog/template.html": "4736b87806739dd95210378cbddf7ad19a071c432174f19546e91f92001a784b",
+    "skills/handoff/SKILL.md": "baa5b9110328a45d84aed6666c3ad02684d4bbfa79ad6c46f15433563a2209b2",
+    "skills/s1-explore/SKILL.md": "5dbc9cd03d206b04543600016f27e1bdf1db4508c18c0850ca624391eb11bc18",
+    "skills/s2-clarify/SKILL.md": "5347d408d59026eb0f288c6076ace7bcac3bc4c4c9dcd40416ad0c9a648f83b7",
+    "skills/s2-grill-me/SKILL.md": "3641648a969a9fd2034d03cc25d88c3efa48765d81590dc237346fc776e3cc1e",
+    "skills/s3-define/SKILL.md": "a998ae5cea2a44783b1fabfd8e13199e4aa666ead9b78c5c9566d2e318df6c94",
+    "skills/s4-solutions/SKILL.md": "23997be4c66e8c70fcd5367dfe597cefed7b7e8db0dd3b14936b5fee1c53065a",
+    "skills/s5-plan/SKILL.md": "9531b951b249e9804545adbec84ede80045fb4e6e99f0060ba14704bff581b43",
+    "skills/s6-implement/SKILL.md": "2b90cbf9b1735dbdecd2cbaa21145398cd8ea9f8bd443879129decb01b981722",
+    "skills/tdd/SKILL.md": "1d0a1439aefa3ebe6a8fe83b5bb4559610d75268edd0bd4ef7d391d841742fc5",
+    "skills/tdd/deep-modules.md": "f2123700bf953db1740625686c75bdd145efd486357c47c6818c869fee657a32",
+    "skills/tdd/interface-design.md": "764c5ff0e3fa6b4ab7095eb65ccc7201e090baf19fa16051dfdb72c06d27417d",
+    "skills/tdd/mocking.md": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+    "skills/tdd/refactoring.md": "54fced22dd1911b7094c3fe7979b7c1a40d40be307482c4adf7dc0588f27d6cc",
+    "skills/tdd/tests.md": "e12182f5c4c6a844b7c6ab4b8d2623b642aaaae5460fe58ed087efd4f3d5fb8a",
+    "skills/ubiquitous-language/SKILL.md": "6d689e8c565fd55aad1118c90079be0445825b423c1ed52ea9100279c37cfc33"
+  }
+}
